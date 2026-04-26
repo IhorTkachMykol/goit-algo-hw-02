@@ -2,10 +2,7 @@ import queue
 import random
 import time
 
-# створюємо чергу
 request_queue = queue.Queue()
-
-# глобальний лічильник заявок
 request_id = 0
 
 
@@ -30,17 +27,24 @@ def process_request():
         print("[!] Черга пуста")
 
 
-# головний цикл
 def main():
+    print("Натисни Enter для продовження або 'q' для виходу")
+
     while True:
-        # випадково генеруємо заявки
+        user_input = input(">>> ")
+
+        if user_input.lower() == "q":
+            print("Вихід з програми...")
+            break
+
+        # генерація заявки
         if random.random() < 0.7:
             generate_request()
 
-        # обробляємо заявки
+        # обробка заявки
         process_request()
 
-        time.sleep(1)  # пауза для наглядності
+        time.sleep(0.5)
 
 
 if __name__ == "__main__":
